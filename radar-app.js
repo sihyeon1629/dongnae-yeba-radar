@@ -53,7 +53,7 @@ function applyCloud(data,forceSettings=false){
   state.records=data.records.filter(r=>providers.some(p=>p.name===r.ai));state.lastRun=data.lastRun;cloudReady=true;
   if(!settingsDirty)renderAll();else{renderQueue();renderResponses();renderRecords();renderOverview();}
 }
-function cloudSuccess(){cloudStatus('사이트 저장소 연결됨 · '+state.records.length+'개 기록 · 다른 PC에서도 같은 업무 계정으로 확인','ready');}
+function cloudSuccess(){cloudStatus('사이트 저장소 연결됨 · '+state.records.length+'개 기록 · 다른 PC에서도 같은 구글 계정으로 확인','ready');}
 async function refreshCloud(){
   if(cloudBusy)throw new Error('동기화 중입니다. 잠시 후 다시 시도해 주세요.');
   cloudBusy=true;cloudStatus('사이트에서 최신 기록을 불러오는 중');
@@ -83,7 +83,9 @@ async function initializeCloud(){
 }
 async function saveCloudResults(input,method='비로그인 웹'){
   await cloudStartup;
-  if(!cloudReady)throw new Error('사이트 저장소 연결 후 다시 저장해 주세요.');
+  // 처음 연결이 실패한 채 열려 있던 화면이면 저장 직전에 한 번 다시 연결합니다.
+  if(!cloudReady&&!cloudBusy)await initializeCloud();
+  if(!cloudReady)throw new Error('사이트 저장소에 연결하지 못했습니다. 위쪽 안내 문구를 확인하고 새로고침해 주세요.');
   if(cloudBusy)throw new Error('다른 동기화 작업이 끝난 뒤 다시 저장해 주세요.');
   cloudBusy=true;cloudStatus('실제 조사 결과를 사이트에 저장하는 중');
   try{const result=await cloudAPI('/api/results',{...input,collection_method:method});applyCloud(result.state);return result;}
