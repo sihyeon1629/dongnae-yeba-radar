@@ -9,7 +9,7 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_1vqqVi0w8rtKjmJ3xQg1Qw_3u3vEUsa
 // 사용할 구글 계정을 제한하려면 이메일을 적으세요. 비워 두면 구글 계정이면 누구나 로그인됩니다
 // (로그인해도 각자 자기 기록만 보입니다).
 const ALLOWED_EMAILS = [];
-const VERSION = '20261201-dongnae';
+const VERSION = '20261202-dongnae';
 
 const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce'}

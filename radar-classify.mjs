@@ -1,6 +1,6 @@
 // Conservative name extraction from standalone clinic headings/list items.
 // Full source text remains unchanged for later review in the dashboard.
-import {hasRecommendationEvidence, targetInText, branchQualifiedNames, networkRecommendationNames, addressQualifiedNames, hasDongnaeTableEntry, formerDongnaeNames, hasSeomyeonContext} from './radar-classification.js?v=20261126-dongnae-google';
+import {hasRecommendationEvidence, targetInText, branchQualifiedNames, networkRecommendationNames, addressQualifiedNames, hasDongnaeTableEntry, formerDongnaeNames, hasSeomyeonContext} from './radar-classification.js?v=20261202-dongnae';
 export function classify(answer, settings) {
   const hospitals = [];
   const qualified=[...addressQualifiedNames(answer),...branchQualifiedNames(answer),...networkRecommendationNames(answer),...formerDongnaeNames(answer)];

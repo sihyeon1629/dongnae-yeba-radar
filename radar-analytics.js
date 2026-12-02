@@ -1,4 +1,4 @@
-import {targetInText, hasRecommendationEvidence, isExcludedHospital, isClassificationReview, hasSeomyeonContext, isFormerDongnaeRecommendation} from './radar-classification.js?v=20261126-dongnae-google';
+import {targetInText, hasRecommendationEvidence, isExcludedHospital, isClassificationReview, hasSeomyeonContext, isFormerDongnaeRecommendation} from './radar-classification.js?v=20261202-dongnae';
 
 export const AIS = ['ChatGPT', 'Gemini'];
 export const percent = (n, d) => d ? n / d * 100 : null;

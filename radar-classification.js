@@ -9,7 +9,7 @@ const isDefaultTarget = settings => normalize(settings?.targetName) === normaliz
 
 // 동래점을 가리키는 단서
 const dongnaeClue = /동래|온천동|명륜|이즈메디컬|동래로\s*25(?:\D|$)|051[-.\s)]*791[-.\s]*2804/;
-const dongnaeLocation = /동래(?:역|점|구|에서|에\s*위치|에\s*있는|권|\s*(?:일대|인근|지역|근처)|$)|동래로\s*25(?:\D|$)|이즈메디컬|051[-.\s)]*791[-.\s]*2804/;
+const dongnaeLocation = /동래(?:역|점|구|에서|에\s*위치|에\s*있는|권|\s*(?:일대|인근|지역|근처)|$)|동래로\s*25(?:\D|$)|명륜(?:역|동)?|온천동|이즈메디컬|051[-.\s)]*791[-.\s]*2804/;
 // 다른 지점(= 제외)을 가리키는 단서
 const otherBranch = /서면|부산진구|부전동|경암센터|중앙대로\s*736|051[-.\s)]*809[-.\s]*2861|해운대|센텀|덕천|센텀남대로\s*50/;
 const seomyeonClue = /서면|부산진구|부전동|경암센터|중앙대로\s*736|051[-.\s)]*809[-.\s]*2861/;
@@ -36,7 +36,10 @@ export function formerDongnaeNames(answer) {
     if (sourceHeading.test(entry)) { inSources = true; continue; }
     if (/추천\s*(?:목록|리스트)|(?:주요|추천)\s*치과\s*(?:비교|및 특징)/.test(entry)) inSources = false;
     if (inSources) continue;
-    const cells = entry.split(/\t|\|/).map(cell => cell.trim()).filter(Boolean);
+    // 이름 뒤 괄호 속 위치 설명(예: "동래예쁜미소바른이치과 (명륜역·온천동 인근)")은 떼어 내고 위치 근거로만 씁니다.
+    const rawCells = entry.split(/\t|\|/).map(cell => cell.trim()).filter(Boolean);
+    const notes = [];
+    const cells = rawCells.map(cell => cell.replace(/\s*\(([^()]*)\)\s*$/, (m, note) => { notes.push(note); return ''; }).trim() || cell);
     const nameIndex = cells.findIndex(cell => formerClinic.test(normalize(cell)));
     if (nameIndex !== 0 && !(nameIndex === 1 && regionCell.test(cells[0]))) continue;
     const name = cells[nameIndex];
@@ -45,7 +48,7 @@ export function formerDongnaeNames(answer) {
     const context = [entry, detail].join(' ');
     if (otherBranch.test(context) || notRecommended.test(context) || (!listMarker.test(next) && notRecommended.test(next))) continue;
     if (cells.length === 1 && !listMarker.test(line) && !detail) continue;
-    if (localList || normalize(name).includes('동래') || cells.some(cell => dongnaeLocation.test(cell)) || dongnaeLocation.test(detail)) {
+    if (localList || normalize(name).includes('동래') || cells.some(cell => dongnaeLocation.test(cell)) || notes.some(note => dongnaeLocation.test(note)) || dongnaeLocation.test(detail)) {
       names.add(name);
     }
   }

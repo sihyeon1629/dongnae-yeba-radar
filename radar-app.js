@@ -1,8 +1,8 @@
-import {classify} from './radar-classify.mjs?v=20261126-dongnae-google';
-import {storageRequest} from './radar-storage.js?v=20261126-dongnae-google';
-import {hasRecommendationEvidence, defaultAliases, isClassificationReview, collectionLabel} from './radar-classification.js?v=20261126-dongnae-google';
-import {isOurRecommendation, canonicalHospital} from './radar-analytics.js?v=20261126-dongnae-google';
-import {renderMonthly, initializeMonthly} from './radar-monthly-ui.js?v=20261126-dongnae-google';
+import {classify} from './radar-classify.mjs?v=20261202-dongnae';
+import {storageRequest} from './radar-storage.js?v=20261202-dongnae';
+import {hasRecommendationEvidence, defaultAliases, isClassificationReview, collectionLabel} from './radar-classification.js?v=20261202-dongnae';
+import {isOurRecommendation, canonicalHospital} from './radar-analytics.js?v=20261202-dongnae';
+import {renderMonthly, initializeMonthly} from './radar-monthly-ui.js?v=20261202-dongnae';
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const STORAGE_KEY = 'yeba-ai-radar-dongnae-v1';
